@@ -1,0 +1,5 @@
+# Alla sökmotorer och AI-assistenter är välkomna att läsa de publika sidorna.
+User-agent: *
+Allow: /
+
+Sitemap: https://cliprauto.se/sitemap.xml

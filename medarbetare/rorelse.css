@@ -1,0 +1,19 @@
+/* v5: rörelsesystem ur MengTo/Skills (cinematic-gsap-lenis-motion-system, masked-reveal, scroll-scrubbed-word-reveal, progressive-blur, beautiful-shadows). Allt avstängt vid minskad rörelse. */
+html.lenis,html.lenis body{height:auto}
+.lenis.lenis-smooth{scroll-behavior:auto!important}
+.lenis.lenis-stopped{overflow:hidden}
+html.rm .hero .hv,html.rm .hero .scen,html.rm .hero .horisont{opacity:0}
+.m{display:inline-block;overflow:hidden;vertical-align:top;padding-bottom:.08em;margin-bottom:-.08em}
+.m>.w{display:inline-block;will-change:transform}
+html.gs .intro .ing .ord{animation:none!important}
+html.gs .mejl{animation:none!important}
+html.gs h2.in,html.gs .hv.in h1{filter:none!important}
+/* mjuk, stegvis oskärpa under toppraden: innehållet glider in under den i stället för att klippas */
+.pblur{position:fixed;z-index:39;left:0;right:0;top:64px;height:40px;pointer-events:none}
+.pblur>div{position:absolute;inset:0}
+.pblur>div:nth-child(1){backdrop-filter:blur(1px);-webkit-backdrop-filter:blur(1px);mask:linear-gradient(#000 0,#000 30%,transparent 60%);-webkit-mask:linear-gradient(#000 0,#000 30%,transparent 60%)}
+.pblur>div:nth-child(2){backdrop-filter:blur(3px);-webkit-backdrop-filter:blur(3px);mask:linear-gradient(#000 0,transparent 35%);-webkit-mask:linear-gradient(#000 0,transparent 35%)}
+.pblur>div:nth-child(3){background:linear-gradient(rgb(13 13 13 / .45),transparent)}
+/* lager-skuggor (beautiful-shadows lg) på de ljusa ytorna */
+.ljust .form{box-shadow:0 2.8px 2.2px rgb(0 0 0 / .034),0 6.7px 5.3px rgb(0 0 0 / .048),0 12.5px 10px rgb(0 0 0 / .06),0 22.3px 17.9px rgb(0 0 0 / .072),0 41.8px 33.4px rgb(0 0 0 / .086),0 100px 80px rgb(0 0 0 / .12)}
+@media(prefers-reduced-motion:reduce){.pblur{display:none}html.rm .hero .hv,html.rm .hero .scen,html.rm .hero .horisont{opacity:1}}

@@ -1,0 +1,384 @@
+/* Startsidans identitet, version 4 (förhandsvisning 21 dec).
+   Grund: Dwell som förebild (foto i full bredd, mörkt + ett krämfärgat parti, stor typ, inskjutna rader, stor ordmärkning i sidfoten)
+   + de sju detaljerna (övergångar, parallax, skroll, mus, entréer, små reaktioner)
+   + hård granskning mot AI-slarv (elayadesign landing-page-design / redesign-existing-projects):
+   ETT typsnitt (Geist), inga versaletiketter, inga serif-favoriter, alla storlekar på Tailwinds skala, avstånd på 4/8-skalan,
+   Tailwind-hörn med nästlade hörn = yttre minus avstånd, platta bakgrunder (ingen toning), en accentfärg, platta kort utan skugga.
+   Texterna, priset och formuläret är orörda. Lager ovanpå stil.css. */
+@font-face{font-family:'Geist';font-style:normal;font-weight:100 900;font-display:swap;src:url(fonts/geist-latin.woff2) format('woff2')}
+:root{
+ --bg:#0E171D;--ink:#EEF2F3;--mut:rgb(238 242 243 / .68);--lin:rgb(238 242 243 / .12);--surf:rgb(238 242 243 / .04);--band:transparent;
+ --cream:#EEF2F3;--ink2:#0E171D;--mut2:#5B5A50;--lin2:#DEDCD2;--accent:#A9C9D8;
+ --k:cubic-bezier(.22,1,.36,1);--sans:'Geist',system-ui,-apple-system,sans-serif;--acc:var(--accent);--acc2:#fff}
+/* typ: Tailwinds skala (18/28 brödtext, 14/20 småtext, 72 / 60 / 36 rubriker) */
+body{background:var(--bg);color:var(--ink);font:400 18px/28px var(--sans);letter-spacing:-.005em}
+.btn,.fm input:not(.hp),.val span{font-family:var(--sans)}
+h1,h2,h3{font-family:var(--sans);font-weight:600;text-wrap:balance}
+h1{font-size:48px;line-height:48px;letter-spacing:-.04em}
+h2{font-size:36px;line-height:40px;letter-spacing:-.03em;margin-bottom:24px}
+h3{font-size:20px;line-height:28px;letter-spacing:-.015em}
+p{text-wrap:pretty}
+.not,.sim{font-size:14px;line-height:20px}
+@media(min-width:900px){h1{font-size:56px;line-height:60px}h2{font-size:48px;line-height:52px}}
+@media(min-width:1280px){h1{font-size:72px;line-height:72px}h2{font-size:60px;line-height:60px}}
+.s{border-top:0;padding:64px 0}
+@media(min-width:900px){.s{padding:96px 0}}
+.band{background:transparent}
+
+/* hoppa till innehållet (tangentbord) */
+.hoppa{position:absolute;left:16px;top:-64px;z-index:40;padding:8px 16px;border-radius:9999px;background:var(--accent);color:var(--ink2);font-size:14px;line-height:20px;font-weight:600;text-decoration:none;transition:top .3s var(--k)}
+.hoppa:focus{top:16px}
+
+/* toppraden: rak list i full bredd, ingen svävande pille. Hårlinje först när man skrollat */
+header.top{position:sticky;top:0;z-index:20;padding:0;margin:0;background:var(--bg);box-shadow:0 1px 0 transparent;transition:box-shadow .3s var(--k)}
+header.top.fast{box-shadow:0 1px 0 var(--lin)}
+header.top .wrap{min-height:64px}
+.logo{font-size:16px;font-weight:600;letter-spacing:-.02em;color:var(--ink)}
+.logo img{border-radius:6px;box-shadow:0 0 0 1px var(--lin)}
+.sprak{font-size:14px;line-height:20px;font-weight:500;color:var(--ink);opacity:.72;text-decoration:none;white-space:nowrap;padding:0 8px;
+ background:linear-gradient(currentColor,currentColor) no-repeat 8px 70%/0 1px;transition:opacity .3s var(--k),background-size .3s var(--k)}
+.sprak:hover{opacity:1;background-size:calc(100% - 16px) 1px}
+
+/* knappar: rektangel, 6 px hörn (ytor 24 px, klickbart 6 px), fast kant i underkant som en tangent.
+   Accentfärgen visas bara när man pekar: den betyder "det här händer nu" */
+.btn{height:56px;padding:0 28px;border-radius:6px;background:var(--cream);color:var(--ink2);font:600 16px/24px var(--sans);letter-spacing:0;
+ box-shadow:inset 0 -3px 0 rgb(14 23 29 / .16);transition:background-color .2s var(--k),transform .12s var(--k),box-shadow .12s var(--k)}
+.btn::after{content:none}
+@media(hover:hover) and (pointer:fine){.btn:hover{background:var(--accent)}}
+.btn:active{transform:translateY(2px);box-shadow:inset 0 -1px 0 rgb(14 23 29 / .16)}
+.btn:focus-visible,input:focus-visible,summary:focus-visible,a:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+@media(min-width:900px){.btn{width:auto}}
+.hoppa{border-radius:6px}
+
+/* chattknappen (medarbetaren): samma familj, mörk med tunn kant i stället för tjock vit ram */
+button.cdc-fab{border:1px solid rgb(238 242 243 / .28)!important;border-radius:8px!important;background:#0E171D!important;
+ box-shadow:0 8px 24px rgb(14 23 29 / .32)!important;font-family:var(--sans)!important}
+button.cdc-fab:hover{transform:none!important;border-color:var(--accent)!important}
+
+/* HJÄLTEN: fotot fyller ramen, platt mörk slöja (ingen toning) för läsbarheten */
+.hero{position:relative;isolation:isolate;margin:0 12px;padding:0;border-radius:24px;overflow:hidden;min-height:min(880px,calc(100dvh - 104px));display:flex;align-items:flex-end}
+.hero>.wrap.hg{position:static;width:100%;max-width:none;margin:0;padding:96px 16px 24px;display:grid;gap:32px}
+.scen{position:static}
+.scen .foto{position:absolute;inset:0;z-index:-2;margin:0;aspect-ratio:auto;border-radius:0}
+.hero::after{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background:rgb(14 23 29 / .7)}
+.hero h1{color:var(--accent);max-width:880px;margin-bottom:24px}
+.bryt{display:none}
+.vem{font-size:14px;line-height:20px;font-weight:500;letter-spacing:0;text-transform:none;color:var(--accent);margin:0 0 16px}
+.hero .ing,.hero .prisrad,.hero .not{max-width:680px}
+.hero .ing{color:var(--mut);margin-bottom:16px}
+.hero .prisrad{margin-bottom:24px}
+.hero .not{color:rgb(238 242 243 / .6)}
+@media(min-width:900px){
+ .hero>.wrap.hg{grid-template-columns:minmax(0,1fr) 320px;align-items:end;gap:48px;padding:96px 48px 48px}
+ .hero::after{background:rgb(14 23 29 / .62)}
+ .bryt{display:block}
+ .hero .scen{margin-bottom:88px}
+}
+
+/* medarbetaren i arbete: panelen över fotot (exempel). 24 px hörn, 16 px luft => raderna 8 px */
+.agent{position:relative;padding:16px;border-radius:24px;background:rgb(14 23 29 / .72);-webkit-backdrop-filter:blur(16px) saturate(140%);backdrop-filter:blur(16px) saturate(140%);
+ color:var(--ink);font-size:14px;line-height:20px;box-shadow:0 0 0 1px var(--lin)}
+@supports not (backdrop-filter:blur(1px)){.agent{background:rgb(14 23 29 / .96)}}
+.ag-h{display:flex;align-items:center;gap:8px;font-size:12px;line-height:16px;font-weight:500;color:var(--mut);margin-bottom:12px}
+.ag-h .ag-t{margin-left:auto}
+.ag-live{width:8px;height:8px;border-radius:9999px;background:var(--accent)}
+.ag-rows{display:grid;gap:8px}
+.ag-r{display:flex;align-items:center;gap:8px;padding:8px 12px;border-radius:8px;background:var(--surf);box-shadow:0 0 0 1px var(--lin)}
+.ag-r.kund{justify-self:end;background:var(--cream);color:var(--ink2);box-shadow:none}
+.ag-r.klar{box-shadow:0 0 0 1px rgb(195 238 216 / .35)}
+.ag-r.klar::before{content:"";flex:none;width:6px;height:12px;margin:-4px 4px 0 4px;border:solid var(--accent);border-width:0 2px 2px 0;transform:rotate(45deg)}
+.typ{display:none;gap:4px;align-items:center;height:20px}
+.typ b{width:6px;height:6px;border-radius:9999px;background:var(--mut);animation:typ 1s infinite var(--k)}
+.typ b:nth-child(2){animation-delay:.15s}.typ b:nth-child(3){animation-delay:.3s}
+@keyframes typ{0%,60%,100%{transform:none;opacity:.5}30%{transform:translateY(-4px);opacity:1}}
+
+/* SÅ GÅR ETT SAMTAL TILL: en egen scen */
+#samtal .film{padding:32px 16px;border-radius:24px;background:var(--surf);box-shadow:0 0 0 1px var(--lin)}
+#samtal .val{padding:4px;gap:4px;background:var(--surf);border:0;box-shadow:0 0 0 1px var(--lin);border-radius:10px}
+#samtal .val span{min-height:40px;color:var(--ink);border-radius:6px;font-size:14px;line-height:20px;font-weight:600;transition:background-color .3s var(--k),color .3s var(--k),transform .3s var(--k)}
+#samtal .val label:hover input:not(:checked)+span{background:var(--surf)}
+#samtal .val input:checked+span{background:var(--accent);color:var(--ink2)}
+#samtal video{border:0;border-radius:24px;background:#15222A;box-shadow:0 0 0 8px #1B2A33}
+@media(min-width:900px){#samtal .film{padding:64px;grid-template-columns:1fr 1fr;align-items:center}}
+
+/* FRIHETEN: inskjutna rader */
+.fri .foto{border-radius:24px}
+.fri-text .problem:first-of-type li{border:0;padding:24px 0;gap:8px}
+.fri-text .problem:first-of-type b{font-size:36px;line-height:40px;font-weight:600;letter-spacing:-.03em;color:var(--accent)}
+.fri-text .problem:first-of-type span{color:var(--mut);max-width:40ch}
+@media(min-width:900px){
+ .fri-text .problem:first-of-type li{grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);align-items:baseline;gap:24px}
+ .fri-text .problem:first-of-type b{white-space:nowrap}
+}
+.grupp{font-size:14px;line-height:20px;font-weight:600;letter-spacing:0;text-transform:none;color:var(--mut);margin:48px 0 8px}
+.fri-text .problem:last-of-type li{border-top-color:var(--lin)}
+.fri-text .problem:last-of-type li:last-child{border-bottom-color:var(--lin)}
+.fri-text .problem:last-of-type span{color:var(--mut)}
+
+/* DET LJUSA PARTIET (en avsiktlig växling, med övergång): från "hitta dig" till formuläret */
+#hittas,#hittas~section{background:var(--cream);color:var(--ink2);--mut:var(--mut2);--lin:var(--lin2);--ink:var(--ink2);--surf:#fff}
+#hittas{margin:48px 12px 0;border-radius:24px 24px 0 0;padding-top:96px}
+#hittas~section{margin:0 12px}
+#hittas~section:last-of-type{border-radius:0 0 24px 24px;padding-bottom:96px}
+#hittas h2,#hittas~section h2{color:var(--ink2)}
+#hittas .btn,#hittas~section .btn{background:var(--ink2);color:var(--cream);box-shadow:inset 0 -3px 0 rgb(0 0 0 / .45)}
+#hittas .btn:hover,#hittas~section .btn:hover{background:#1B2A33}
+#hittas~section a:focus-visible,#hittas a:focus-visible,#hittas~section input:focus-visible,#hittas~section summary:focus-visible,#hittas~section .btn:focus-visible{outline-color:var(--ink2)}
+.lede{color:var(--mut)}
+#hittas .two{display:grid;gap:16px;margin:8px 0 32px}
+#hittas .kort{position:relative;padding:32px;border-radius:16px;background:#fff;box-shadow:none;transition:transform .5s var(--k)}
+#hittas .kort:last-child{background:var(--ink2);color:var(--cream)}
+#hittas .kort .vem{color:var(--mut2);margin-bottom:8px}
+#hittas .kort:last-child .vem{color:var(--accent)}
+#hittas .kort:last-child p{color:rgb(238 242 243 / .7)}
+#hittas .punkter{list-style:none;padding:0;margin:16px 0 0;display:grid}
+#hittas .punkter li{position:relative;padding:12px 0 12px 32px;border-top:1px solid var(--lin2)}
+#hittas .kort:last-child .punkter li{border-top-color:rgb(238 242 243 / .12)}
+#hittas .punkter li::before{content:"";position:absolute;left:4px;top:16px;width:6px;height:12px;background:none;border:solid var(--ink2);border-width:0 2px 2px 0;transform:rotate(45deg)}
+#hittas .kort:last-child .punkter li::before{border-color:var(--accent)}
+#hittas .ej{border:0;border-radius:16px;background:#fff;padding:24px}
+@media(min-width:900px){#hittas .two{grid-template-columns:1fr 1fr;gap:24px}}
+.diagram g{font-family:var(--sans)}
+.diagram [fill="#14506E"]{fill:var(--ink2)}
+.diagram [stroke="#14506E"]{stroke:var(--ink2)}
+.diagram [stroke="#E3E0D8"]{stroke:var(--lin2)}
+.mejl{border:0;border-radius:16px;box-shadow:0 0 0 1px var(--lin2)}
+@media(min-width:900px){.mg{align-items:start}.mg>div:first-child{position:sticky;top:112px}}
+.faq summary{padding:24px 0;align-items:center;transition:color .3s var(--k)}
+.faq summary:hover{color:var(--mut2)}
+.faq summary::after,.faq details[open] summary::after{content:"";flex:none;width:12px;height:12px;background:linear-gradient(currentColor,currentColor) center/12px 2px no-repeat,linear-gradient(currentColor,currentColor) center/2px 12px no-repeat;color:var(--ink2);transition:transform .5s var(--k)}
+.faq details[open] summary::after{transform:rotate(45deg)}
+#kontakt .wrap{padding:32px 16px;border-radius:24px;background:#fff}
+@media(min-width:900px){#kontakt .wrap{padding:64px}}
+.fm label{font-size:14px;line-height:20px}
+.fm input:not(.hp){height:48px;border-radius:6px;border-color:#B9B7AC;font-size:16px;transition:border-color .3s var(--k),box-shadow .3s var(--k)}
+.fm input:not(.hp):focus{border-color:var(--ink2);box-shadow:0 0 0 4px rgb(14 23 29 / .12);outline:0}
+.lank,.not a{background:none;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px;transition:text-decoration-color .3s var(--k)}
+.lank:hover,.not a:hover{background-size:0 1px;background-position:100% 100%}
+
+/* SIDFOTEN: stor ordmärkning över kvällsfoto, platt slöja */
+footer{position:relative;isolation:isolate;overflow:hidden;margin:12px;border-radius:24px;padding:64px 0 128px;color:var(--mut)}
+footer::before{content:"";position:absolute;inset:0;z-index:-1;background:url(fiske.webp) center 35%/cover}
+footer::after{content:"";position:absolute;inset:0;z-index:-1;background:rgb(14 23 29 / .74)}
+.ordmarke{width:min(1080px,100% - 40px);margin:0 auto 48px;font-size:72px;line-height:72px;font-weight:600;letter-spacing:-.05em;color:var(--accent)}
+@media(min-width:900px){.ordmarke{font-size:128px;line-height:128px}}
+footer nav a,footer .support span{font-size:14px;line-height:20px;text-decoration:none}
+footer nav a{background:linear-gradient(currentColor,currentColor) no-repeat 0 85%/0 1px;transition:background-size .3s var(--k),color .3s var(--k)}
+footer nav a:hover{color:var(--ink);background-size:100% 1px}
+
+/* mobil */
+@media(max-width:480px){header.top .wrap>span{gap:0!important}.sprak{font-size:14px;padding:0 6px}
+ .hero{margin:0 8px}#hittas{margin:32px 8px 0}#hittas~section{margin:0 8px}footer{margin:8px}#samtal .val span{font-size:14px}}
+
+/* 2. Övergång mellan sidor (webbläsare som kan det) */
+@media (prefers-reduced-motion:no-preference){
+ @keyframes sidaut{to{opacity:0;transform:translateY(-16px)}}
+ @keyframes sidin{from{opacity:0;transform:translateY(24px)}}
+}
+
+/* RÖRELSE: bara under .rr (skriptet sätter den när besökaren inte bett om mindre rörelse) */
+.rr .o{display:inline-block;overflow:hidden;vertical-align:top;padding-bottom:.12em;margin-bottom:-.12em}
+.rr .oi{display:inline-block;transform:translateY(110%);transition:transform .8s var(--k) calc(var(--i,0) * 40ms)}
+.rr .syns .oi{transform:none}
+/* tagline: orden går från dämpade till fulla, ett i taget, när de passerar en linje på skärmen */
+.rr .tagline .o{overflow:visible}
+.rr .tagline .oi{transform:none;opacity:.28;transition:opacity .5s var(--k)}
+.rr .tagline .oi.pa{opacity:1}
+.rr .upp{opacity:0;transform:translateY(32px);transition:opacity .7s var(--k) var(--d,0ms),transform .7s var(--k) var(--d,0ms)}
+.rr .upp.syns{opacity:1;transform:none}
+.rr .fri .foto{clip-path:inset(8% 8% 8% 8% round 24px);transition:clip-path 1s var(--k)}
+.rr .fri .foto.syns{clip-path:inset(0 0 0 0 round 24px)}
+.rr .scen .foto img{transform:scale(1.08);transition:opacity 1.2s var(--k),transform 2.4s var(--k)}
+.rr .scen .foto.syns img{transform:none}
+.rr .agent{opacity:0;transform:translateY(24px);transition:opacity .7s var(--k) .6s,transform .7s var(--k) .6s}
+.rr .agent.syns{opacity:1;transform:none}
+.rr .ag-r{transition:opacity .5s var(--k),transform .5s var(--k)}
+.rr .agent[data-steg] .ag-r{opacity:0;transform:translateY(8px)}
+.rr .agent[data-steg="1"] .kund,.rr .agent[data-steg="2"] .kund,.rr .agent[data-steg="3"] .kund,.rr .agent[data-steg="4"] .kund,
+.rr .agent[data-steg="2"] .med,.rr .agent[data-steg="3"] .med,.rr .agent[data-steg="4"] .med,
+.rr .agent[data-steg="4"] .klar{opacity:1;transform:none}
+.rr .agent[data-steg="2"] .med span{display:none}
+.rr .agent[data-steg="2"] .typ{display:inline-flex}
+.rr .diagram path{stroke-dasharray:1;stroke-dashoffset:1;transition:stroke-dashoffset 1.4s var(--k) calc(var(--i,0) * 120ms)}
+.rr .diagram.syns path{stroke-dashoffset:0}
+/* 5. musen: korten lutar lätt mot pekaren */
+.rr #hittas .kort.pa{transform:perspective(900px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg)) translateY(-4px)}
+/* 1, 3, 6: övergångar mellan delar, parallax, entréer, styrda av skrollen */
+@supports (animation-timeline:view()){
+ .rr .scen .foto{top:-12%;animation:topparallax linear both;animation-timeline:scroll(root);animation-range:0 100vh}
+ @keyframes topparallax{to{translate:0 10%}}
+ .rr .hero{animation:toppenut linear both;animation-timeline:view();animation-range:exit 0% exit 100%}
+ @keyframes toppenut{to{scale:.94;opacity:.35}}
+ .rr #samtal .film{animation:scenin linear both;animation-timeline:view();animation-range:entry 0% entry 80%}
+ @keyframes scenin{from{scale:.94;translate:0 48px;opacity:.4}}
+ .rr #samtal .spelare{perspective:1200px}
+ .rr #samtal video{animation:telefon linear both;animation-timeline:view();animation-range:entry 0% cover 45%;transform-origin:50% 100%}
+ @keyframes telefon{from{transform:rotateX(20deg) translateY(64px) scale(.9)}to{transform:none}}
+ .rr .fri-foto{animation:vaxa linear both;animation-timeline:view();animation-range:entry 0% cover 50%}
+ @keyframes vaxa{from{scale:.86}to{scale:1}}
+ .rr #hittas{animation:gardin linear both;animation-timeline:view();animation-range:entry 0% entry 70%}
+ @keyframes gardin{from{translate:0 64px;scale:.96}}
+ .rr .mejl{animation:mejlin linear both;animation-timeline:view();animation-range:entry 0% cover 35%}
+ @keyframes mejlin{from{translate:64px 32px;rotate:2deg;opacity:.3}}
+ .rr #kontakt .wrap{animation:scenin linear both;animation-timeline:view();animation-range:entry 0% entry 70%}
+ .rr .ordmarke{animation:lyft linear both;animation-timeline:view();animation-range:entry 0% cover 60%}
+ @keyframes lyft{from{translate:0 24px;opacity:.3}to{translate:0 0;opacity:1}}
+}
+@media print{.rr .upp,.rr .oi,.rr .agent,.rr .ag-r{opacity:1!important;transform:none!important}.rr .foto{clip-path:none!important}}
+
+/* ===== VERSION 6: sidan byggs om kring riktiga filmer av medarbetaren ===== */
+/* hjälten: telefonen spelar ett riktigt samtal (vvs.mp4), lutar mot pekaren */
+.hero .scen{align-self:center}
+.telefon{perspective:1400px;margin:40px auto 0;width:max-content}
+.tel-ram{width:236px;aspect-ratio:780/1388;padding:8px;border-radius:36px;background:#081015;
+ box-shadow:0 0 0 1px rgb(238 242 243 / .16),inset 0 0 0 1px rgb(238 242 243 / .06),0 48px 96px -24px rgb(0 0 0 / .7);
+ }
+.tel-film{display:block;width:100%;height:100%;object-fit:cover;border-radius:28px;background:#F7F5F1}
+.tel-not{margin:16px 0 0;text-align:center;font-size:12px;line-height:16px;color:rgb(238 242 243 / .6)}
+@media(min-width:900px){.hero .scen{margin-bottom:0}.telefon{margin:0 0 0 auto}.tel-ram{width:280px}}
+@keyframes telIn{from{opacity:0;transform:translateY(64px) rotateY(-28deg) rotateX(10deg)}}
+
+
+/* yrkesbandet: en rad, glider (en enda löpande rad på sidan) */
+.yrken{margin:48px 0 0;padding:24px 0;border-block:1px solid var(--lin);overflow-x:auto;scrollbar-width:none}
+.yrken::-webkit-scrollbar{display:none}
+.yrken .spar{display:flex;width:max-content}
+.yrken span{display:flex}
+.yrken span[aria-hidden]{display:none}
+.yrken a{padding:0 24px;font-size:40px;line-height:48px;font-weight:600;letter-spacing:-.04em;color:var(--ink);text-decoration:none;white-space:nowrap;transition:color .3s var(--k)}
+.yrken a:nth-child(even){color:rgb(238 242 243 / .32)}
+.yrken a:hover{color:var(--accent)}
+@media(min-width:900px){.yrken a{font-size:64px;line-height:72px;padding:0 32px}}
+.rr .yrken{overflow:hidden}
+.rr .yrken span[aria-hidden]{display:flex}
+.rr .yrken .spar{animation:marq 48s linear infinite}
+.rr .yrken:hover .spar{animation-play-state:paused}
+@keyframes marq{to{transform:translateX(-50%)}}
+
+/* Friheten: bilden står kvar, texten skrollar förbi och byter bild och händelse */
+.fri2 h2{margin-bottom:40px}
+.berattelse{display:grid;gap:24px}
+.ram{position:sticky;top:72px;z-index:1;height:44vh;border-radius:24px;overflow:hidden;background:var(--surf);isolation:isolate}
+.ram img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transform:scale(1.1);transition:opacity .9s var(--k),transform 1.6s var(--k)}
+.ram img.on{opacity:1;transform:none}
+.ram::after{content:"";position:absolute;inset:0;z-index:1;background:rgb(14 23 29 / .2)}
+.hand{position:absolute;left:12px;right:12px;bottom:12px;z-index:2;height:84px}
+.hand p{position:absolute;inset:auto 0 0;margin:0;padding:14px 16px;border-radius:16px;background:rgb(14 23 29 / .8);
+ -webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);box-shadow:0 0 0 1px rgb(238 242 243 / .1);
+ color:var(--ink);font-size:16px;line-height:24px;font-weight:500;opacity:0;transform:translateY(16px);transition:opacity .4s var(--k),transform .4s var(--k)}
+.hand p.on{opacity:1;transform:none;transition-delay:.3s}
+.hand small{display:block;margin-bottom:2px;font-size:12px;line-height:16px;font-weight:500;color:var(--accent)}
+.skede{list-style:none;margin:0;padding:0}
+.skede li{min-height:56vh;padding:32px 0;display:flex;flex-direction:column;justify-content:center}
+.skede b{display:block;font-size:40px;line-height:44px;font-weight:600;letter-spacing:-.04em;color:var(--ink);transition:color .5s var(--k)}
+.skede span{display:block;max-width:34ch;margin-top:12px;font-size:18px;line-height:28px;color:var(--mut)}
+.skede li.on b{color:var(--accent)}
+.rr .skede li{transition:opacity .5s var(--k)}
+.rr .skede li:not(.on){opacity:.3}
+.slipper{margin-top:0}
+@media(min-width:900px){
+ .berattelse{grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:80px;align-items:start}
+ .ram{top:96px;height:min(76vh,720px)}
+ .hand{left:24px;right:auto;bottom:24px;width:min(420px,100% - 48px)}
+ .hand p{font-size:18px;line-height:28px;padding:16px 20px}
+ .skede li{min-height:76vh}
+ .skede b{font-size:72px;line-height:72px}
+ .skede span{font-size:20px;line-height:32px}
+}
+
+/* diagrammet: förfrågningar flyter som små paket längs linjerna */
+#hittas .diagram svg g[stroke="#14506E"]{stroke:#34444E}
+.diagram svg path.puls,.rr .diagram svg path.puls{fill:none;stroke:var(--ink2);stroke-width:3;stroke-linecap:round;stroke-dasharray:.06 .94;stroke-dashoffset:1}
+.rr .diagram.syns svg path.puls{animation:puls 2.6s cubic-bezier(.45,0,.55,1) infinite;animation-delay:calc(var(--i) * .35s)}
+@keyframes puls{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
+
+
+@media(min-width:900px) and (max-width:1279px){.hero>.wrap.hg{grid-template-columns:minmax(0,1fr) 260px;gap:32px}.tel-ram{width:240px}.hero h1{font-size:52px;line-height:56px}}
+/* mobil: texten står under den fasta bilden, aldrig bakom den */
+@media(max-width:899px){
+ .ram{height:42vh;height:42svh}
+ .skede li{min-height:72vh;min-height:72svh;justify-content:flex-end;padding:0 0 10vh}
+}
+.fri-text .problem:first-of-type b{white-space:nowrap}
+
+/* ===== VERSION 8: EN färgfamilj (ägaren 21/12: färgerna skar sig) =====
+   Grund djup blåsvart, text nästan vit, EN dämpad accent i ljust blågrått.
+   Allt kommer ur CliprAutos märkesblå #14506E, som också finns i samtalsfilmerna. Ingen ljus del mitt på sidan. */
+.hero h1{color:var(--ink)}
+#hittas,#hittas~section{background:transparent;color:var(--ink);--mut:rgb(238 242 243 / .66);--lin:rgb(238 242 243 / .12);--ink:#EEF2F3;--surf:rgb(238 242 243 / .045)}
+#hittas,#hittas~section,#hittas~section:last-of-type{margin:0;border-radius:0;padding-top:64px;padding-bottom:64px}
+#hittas h2,#hittas~section h2{color:var(--ink)}
+#hittas .btn,#hittas~section .btn{background:var(--cream);color:var(--ink2);box-shadow:inset 0 -3px 0 rgb(14 23 29 / .2)}
+@media(hover:hover) and (pointer:fine){#hittas .btn:hover,#hittas~section .btn:hover{background:var(--accent)}}
+#hittas~section a:focus-visible,#hittas a:focus-visible,#hittas~section input:focus-visible,#hittas~section summary:focus-visible,#hittas~section .btn:focus-visible{outline-color:var(--accent)}
+#hittas .kort,#hittas .ej{background:var(--surf);box-shadow:0 0 0 1px var(--lin)}
+#hittas .kort:last-child{background:#14506E;color:var(--ink);box-shadow:none}
+#hittas .kort .vem{color:var(--mut)}
+#hittas .kort:last-child .vem{color:var(--ink)}
+#hittas .kort:last-child p{color:rgb(238 242 243 / .8)}
+#hittas .punkter li{border-top-color:var(--lin)}
+#hittas .kort:last-child .punkter li{border-top-color:rgb(238 242 243 / .18)}
+#hittas .punkter li::before{border-color:var(--accent)}
+#hittas .kort:last-child .punkter li::before{border-color:var(--ink)}
+/* diagrammet på mörk grund */
+.diagram rect[fill="#fff"]{fill:#15222A}
+.diagram text[fill="#fff"]{fill:var(--ink)}
+.diagram [stroke="#E3E0D8"]{stroke:rgb(238 242 243 / .14)}
+.diagram g[fill="#0B1220"]{fill:var(--ink)}
+.diagram [fill="#14506E"]{fill:#14506E}
+#hittas .diagram svg g[stroke="#14506E"]{stroke:#34444E}
+.diagram rect[stroke="#14506E"]{stroke:var(--accent)}
+.diagram path[stroke="#14506E"]{stroke:var(--accent)}
+.diagram text[fill="#51565E"]{fill:var(--mut)}
+/* formuläret på mörk grund */
+.fm label,.fm .hel{color:var(--ink)}
+.fm input:not(.hp){background:#122029;border-color:rgb(238 242 243 / .2);color:var(--ink)}
+.fm input:not(.hp)::placeholder{color:rgb(238 242 243 / .5)}
+.fm input:not(.hp):focus{border-color:var(--accent);box-shadow:0 0 0 4px rgb(169 201 216 / .18)}
+/* chattknappen i märkesblått, samma som i samtalsfilmerna */
+button.cdc-fab{background:#14506E!important;border-color:rgb(238 242 243 / .24)!important}
+/* kontaktdelen: samma mörka yta som korten, ingen vit ruta */
+#kontakt .wrap.narrow,#kontakt .sent{background:var(--surf);box-shadow:0 0 0 1px var(--lin);color:var(--ink)}
+#kontakt .not,#kontakt p{color:var(--mut)}
+#kontakt h2{color:var(--ink)}
+.diagram g[fill="#fff"]{fill:#15222A}
+
+/* ===== VERSION 9: GPT-granskningen 21/12 (runda 1+2, överens 1–9) =====
+   Gränssnittet nästan monokromt: färg kommer från foto och samtalsfilm, blågrått bara som detalj. */
+/* 1. det blå kortet blir en lugn mörk yta */
+#hittas .kort:last-child{background:#18262E;box-shadow:0 0 0 1px rgb(238 242 243 / .10)}
+#hittas .kort:last-child .vem{color:var(--mut)}
+#hittas .kort:last-child p{color:var(--mut)}
+#hittas .kort:last-child .punkter li{border-top-color:var(--lin)}
+#hittas .kort:last-child .punkter li::before{border-color:var(--accent)}
+/* 2. mobil: telefonen direkt efter knappen, 24 px, 260 px bred */
+@media(max-width:899px){.hero .wrap.hg{row-gap:0;padding-top:48px}.hero .btn{width:auto;display:inline-flex;padding:0 24px}.telefon{margin-top:24px}.tel-ram{width:260px}}
+/* 3. vår egen medarbetare: diskret mörk, 44 px, ingen skugga */
+button.cdc-fab{background:#18262E!important;border:1px solid rgb(238 242 243 / .14)!important;color:#EEF2F3!important;
+ min-height:44px!important;height:44px!important;padding:0 16px 0 12px!important;border-radius:8px!important;box-shadow:none!important;gap:10px!important}
+button.cdc-fab b{font-size:14px!important;line-height:18px!important}
+button.cdc-fab small{font-size:11px!important;line-height:14px!important;color:rgb(238 242 243 / .62)!important}
+button.cdc-fab .cdc-dot{width:24px!important;height:24px!important;background:transparent!important}
+button.cdc-fab:hover{border-color:rgb(169 201 216 / .5)!important}
+/* 4. samtalsdelen: ingen behållare, öppen sida */
+#samtal .wrap.film{background:transparent;box-shadow:none;border-radius:0;padding:0}
+@media(min-width:900px){#samtal .wrap.film{padding:0}}
+/* 5 + 9. rubriker: huvudrubrik 56/44, sektionsrubriker 40/30 */
+.hero h1{font-size:44px;line-height:48px}
+@media(min-width:900px){.hero h1{font-size:52px;line-height:56px}}
+@media(min-width:1280px){.hero h1{font-size:56px;line-height:60px}}
+h2{font-size:30px;line-height:34px}
+@media(min-width:900px){h2{font-size:40px;line-height:44px}}
+/* 6. ordmärket i sidfoten utan accentfärg */
+.ordmarke{color:rgb(238 242 243 / .85)}
+/* 7. rytm 112/72 */
+.s,#hittas,#hittas~section,#hittas~section:last-of-type{padding-top:72px;padding-bottom:72px}
+@media(min-width:900px){.s,#hittas,#hittas~section,#hittas~section:last-of-type{padding-top:112px;padding-bottom:112px}}
+/* 8. kontaktkortet: bara en tunn kant */
+#kontakt .wrap.narrow,#kontakt .sent{background:transparent;box-shadow:0 0 0 1px var(--lin)}
+/* smalaste mobilerna (375–399 px): knappen ska synas direkt även med den längre engelska rubriken */
+@media(max-width:399px){.hero h1{font-size:40px;line-height:44px}}
+
+/* ägaren 21 dec ("slarvigt"): filmen beskärs aldrig i sidled – skärmens mått följer filmens egna (780×1388) */
+.tel-ram{aspect-ratio:auto;height:auto}
+.tel-film{height:auto;aspect-ratio:780/1388;object-fit:contain;border-radius:24px}
