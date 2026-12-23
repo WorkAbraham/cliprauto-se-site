@@ -173,7 +173,7 @@ form .knapp{margin-top:6px;justify-self:start}
 .fot{background:var(--djup);border-top:1px solid var(--linje);padding:54px 0 40px;font-size:15.5px;color:var(--dov)}
 .fot .ram{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:30px}
 .fot .marke{color:#fff;align-self:start}
-.fot a{text-underline-offset:4px}
+.fot a{text-underline-offset:4px;display:inline-block;padding:5px 0}
 .fot .ar{grid-column:1/-1;padding-top:26px;border-top:1px solid var(--linje);font-size:14px}
 
 /* ---- mobil ---- */
